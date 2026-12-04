@@ -1,10 +1,16 @@
 # PianoMotion Posture
 
-**为 Blender 钢琴演奏动画求解肩肘、腰胸与跨身触键姿态。**
+**基于 midi-to-PianoMotion 第一代算法的初步改进，聚焦 Blender 钢琴动画中的肩肘、腰胸和跨身触键。**
 
-[English](README.en.md) · [快速开始](#快速开始) · [生成动画](#生成动画) · [验证与局限](#验证与局限)
+[English](README.en.md) · [项目来源](#项目来源) · [快速开始](#快速开始) · [生成动画](#生成动画) · [验证与局限](#验证与局限)
 
-当右手伸向低音区时，即使手指对准了琴键，手肘仍可能撞进躯干，或者把另一只手挤出原来的演奏位置。这个研究原型从已规划的演奏轨迹出发，联合求解肩肘与上半身，让琴键、腕位和双手活动空间共同决定姿态。求解在本机 CPU 上运行。
+## 项目来源
+
+本项目借鉴并基于 document97 的开源项目 **midi-to-PianoMotion** 开发。上游是 BSide: Olivia Lin 钢琴演奏功能的非官方开源复刻，采用 GNU AGPL v3。它读取 MIDI，规划左右手与指法，再为 Blender 中的 MMD 角色生成钢琴演奏动画。[上游 GitHub 仓库](https://github.com/document97/midi-to-PianoMotion)
+
+**本仓库以第一代算法为开发基线**，具体使用上游 2026 年 10 月 20 日的提交 `d137860`。按上游目前的说明，第一代保留在 `fp64` 分支，第二代 `fp32-numba` 已成为默认分支。本仓库中的 **v7** 是本地姿态算法的实验迭代编号。下面的使用步骤以固定提交为准。[本项目采用的提交](https://github.com/document97/midi-to-PianoMotion/commit/d13786027f7871eab8771f68fe161d8bfa731546) · [上游分支说明](https://github.com/document97/midi-to-PianoMotion#readme)
+
+这次改进源于一个动作问题。右手伸向低音区时，即使手指对准了琴键，手肘仍可能穿入躯干，另一只手也可能够不到自己的键。本项目沿用上游生成的指法与初始演奏轨迹，在写入 Blender 前重新求解跨身侧的肩肘路线、分节腰胸转动，以及双手之间的活动空间。求解在本机 CPU 上运行。
 
 ```mermaid
 flowchart LR
@@ -34,7 +40,7 @@ python solve_posture.py --help
 
 以下命令供已经准备好演奏素材的使用者运行。本地使用 Blender 5.2 验证。若终端找不到 `blender`，可填写其可执行文件的完整路径。
 
-1. **准备同一次演奏。** 用 document97 的兼容上游版本生成 `plan.json`、`motion.npz` 和带琴键、踏板及预览音轨的 `performer.blend`。将这三个文件放在示例命令使用的 `song/` 中。上游用 `pianist/performer/rig_export.py` 导出骨架标定，再用 `pianist/performer/blender_main.py` 生成演奏。[上游 d137860 的场景与生成步骤](https://github.com/document97/midi-to-PianoMotion/blob/d13786027f7871eab8771f68fe161d8bfa731546/README.md#用自己的角色)
+1. **准备同一次演奏。** 用上游第一代的固定提交 `d137860` 生成 `plan.json`、`motion.npz` 和带琴键、踏板及预览音轨的 `performer.blend`。将这三个文件放在示例命令使用的 `song/` 中。上游用 `pianist/performer/rig_export.py` 导出骨架标定，再用 `pianist/performer/blender_main.py` 生成演奏。[上游 d137860 的场景与生成步骤](https://github.com/document97/midi-to-PianoMotion/blob/d13786027f7871eab8771f68fe161d8bfa731546/README.md#用自己的角色)
 2. **导出角色标定。** 从上游取得同一角色的中立坐姿 `rig.json` 和 `hand_calibration.json`。复制示例为 `mapping.json`，替换对象名、骨名和蒙皮顶点组。三节腰胸骨按从骨盆到胸部的父子顺序填写。用与上游标定相同的中立坐姿运行导出器，输出目录须是新目录。导出后把角色自己的 `hand_calibration.json` 放入该目录。[骨骼映射模板](examples/rig-mapping.json)
 
    ```bash
@@ -81,4 +87,4 @@ python solve_posture.py --help
 
 ## 来源与许可证
 
-上游 document97/midi-to-PianoMotion 提供 MIDI 读取、指法规划和初始演奏轨迹。本项目围绕这些输入实现 v7 姿态求解与 Blender 集成，兼容基线为 `d137860`。源码按 GNU AGPL v3 分发。[上游版本](https://github.com/document97/midi-to-PianoMotion/tree/d13786027f7871eab8771f68fe161d8bfa731546) · [第三方代码清单](THIRD_PARTY.md) · [许可证](LICENSE)
+感谢 document97 开源原始求解器。本仓库随附上游的部分运动学、触键和曲线写入代码，逐文件记录出处及修改。源码按 GNU AGPL v3 分发。[第三方代码清单](THIRD_PARTY.md) · [许可证](LICENSE)

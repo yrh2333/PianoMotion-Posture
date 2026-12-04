@@ -1,10 +1,16 @@
 # PianoMotion Posture
 
-**Shoulder, elbow, and torso motion for cross-body piano reaches in Blender.**
+**An initial extension of first-generation midi-to-PianoMotion for shoulder, elbow, and torso motion during cross-body reaches in Blender.**
 
-[简体中文](README.md) · [Quick start](#quick-start) · [Generate an animation](#generate-an-animation) · [Validation and limitations](#validation-and-limitations)
+[简体中文](README.md) · [Project origins](#project-origins) · [Quick start](#quick-start) · [Generate an animation](#generate-an-animation) · [Validation and limitations](#validation-and-limitations)
 
-A right hand can reach the correct low key while its elbow clips through the torso or forces the left hand out of position. This research prototype starts with a planned piano performance and solves the upper-body posture against the active keys, wrist targets, and available space for both arms. The solver runs locally on the CPU.
+## Project origins
+
+This project builds on document97's open-source **midi-to-PianoMotion**, an unofficial recreation of the piano performance feature in BSide: Olivia Lin. The upstream project reads MIDI, assigns notes to hands and fingers, and generates piano performance animations for MMD characters in Blender. It is licensed under GNU AGPL v3. [Upstream GitHub repository](https://github.com/document97/midi-to-PianoMotion)
+
+**The development baseline is the first-generation solver**, specifically upstream commit `d137860` from October 20, 2026. The upstream README identifies `fp64` as the preserved first-generation branch and `fp32-numba` as the second generation and current default. In this repository, **v7** denotes a local iteration of the posture solver. The instructions below use the pinned commit. [Pinned baseline commit](https://github.com/document97/midi-to-PianoMotion/commit/d13786027f7871eab8771f68fe161d8bfa731546) · [Upstream branch notes](https://github.com/document97/midi-to-PianoMotion#readme)
+
+This extension started with a specific motion problem. When the right hand reaches a low key, its elbow can clip through the torso while the other hand falls short of its own target. This prototype uses the upstream fingering and initial motion, then recomputes the crossing arm's route, distributes rotation across the spine, and checks the space available to both arms before writing the animation to Blender. The solver runs locally on the CPU.
 
 ```mermaid
 flowchart LR
@@ -34,7 +40,7 @@ python solve_posture.py --help
 
 This workflow uses your own scene and character assets and was checked with Blender 5.2. If `blender` is absent from your shell's path, use the executable's full path.
 
-1. **Prepare one upstream performance.** Generate the corresponding `plan.json`, `motion.npz`, and `performer.blend` with its keyboard, pedal, and preview audio. Place them under `song/` for the commands below. Upstream uses `pianist/performer/rig_export.py` to export the rig and `pianist/performer/blender_main.py` to generate the performance. [Upstream scene setup and commands at d137860](https://github.com/document97/midi-to-PianoMotion/blob/d13786027f7871eab8771f68fe161d8bfa731546/README.en.md)
+1. **Prepare one upstream performance.** Use the pinned first-generation commit `d137860` to generate the corresponding `plan.json`, `motion.npz`, and `performer.blend` with its keyboard, pedal, and preview audio. Place them under `song/` for the commands below. Upstream uses `pianist/performer/rig_export.py` to export the rig and `pianist/performer/blender_main.py` to generate the performance. [Upstream scene setup and commands at d137860](https://github.com/document97/midi-to-PianoMotion/blob/d13786027f7871eab8771f68fe161d8bfa731546/README.en.md)
 2. **Export the character calibration.** Start with the same character's upstream neutral-seated `rig.json` and `hand_calibration.json`. Copy the template to `mapping.json` and fill in the object, bone, and vertex group names. Order the three spine bones from pelvis to chest. Run the exporter on the matching neutral-seated scene with a fresh output directory. Then place the character's own `hand_calibration.json` in that directory. [Rig mapping template](examples/rig-mapping.json)
 
    ```bash
@@ -81,4 +87,4 @@ Extreme chords can trigger a fallback wrist adjustment, and torso rotation can s
 
 ## Credits and license
 
-document97's midi-to-PianoMotion provides MIDI parsing, fingering, and the initial performance. This project adds the v7 posture solver and Blender integration around those inputs. The compatibility baseline is upstream revision `d137860`. The source is distributed under GNU AGPL v3. [Upstream revision](https://github.com/document97/midi-to-PianoMotion/tree/d13786027f7871eab8771f68fe161d8bfa731546) · [Third-party notices](THIRD_PARTY.md) · [License](LICENSE)
+Thanks to document97 for open-sourcing the original solver. This repository includes upstream kinematics, contact geometry, and curve-writing code, with attribution and changes documented by file. The source is distributed under GNU AGPL v3. [Third-party notices](THIRD_PARTY.md) · [License](LICENSE)
