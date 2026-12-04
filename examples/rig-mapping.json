@@ -1,0 +1,16 @@
+{
+  "armature": "CharacterArmature",
+  "skin": "CharacterMesh",
+  "spine_chain": ["SpineLower", "SpineMiddle", "SpineUpper"],
+  "torso_groups": ["SpineLower", "SpineMiddle", "SpineUpper"],
+  "sides": {
+    "L": {
+      "shoulder": "Shoulder.L",
+      "arm_groups": ["UpperArm.L", "Forearm.L"]
+    },
+    "R": {
+      "shoulder": "Shoulder.R",
+      "arm_groups": ["UpperArm.R", "Forearm.R"]
+    }
+  }
+}
