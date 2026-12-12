@@ -45,6 +45,44 @@ def _build_env(req: dict[str, Any], root: Path) -> dict[str, str]:
     return env
 
 
+def _sanitize_unsupported_ccs(timeline: dict[str, Any]) -> list[str]:
+    """Strip or translate harmless DAW MIDI reset CCs (121/120/123, zero-value 66) before upstream damper parsing.
+
+    Upstream's damper.py marks an entire channel unresolved if CC 66/120/121/123 appears anywhere on that
+    channel (even a standard MuseScore/FL Studio CC 121 Reset All Controllers at t=0.0s).
+    """
+    duration = float(timeline.get("duration") or 0.0)
+    notes_out: list[str] = []
+    cleaned = []
+    dropped_counts: dict[int, int] = {}
+    converted_121 = 0
+    for ev in timeline.get("events", []):
+        msg = ev.get("message") or {}
+        if msg.get("type") == "control_change":
+            cc = int(msg.get("control", -1))
+            sec = float(ev.get("seconds", 0.0))
+            val = int(msg.get("value", 0))
+            if cc in (120, 121, 123):
+                if cc == 121 and 0.05 < sec < max(0.05, duration - 0.10):
+                    ev2 = dict(ev, message=dict(msg, control=64, value=0))
+                    cleaned.append(ev2)
+                    converted_121 += 1
+                else:
+                    dropped_counts[cc] = dropped_counts.get(cc, 0) + 1
+                continue
+            if cc == 66 and val < 64:
+                dropped_counts[cc] = dropped_counts.get(cc, 0) + 1
+                continue
+        cleaned.append(ev)
+    timeline["events"] = cleaned
+    if dropped_counts:
+        summary = ", ".join(f"CC{k}×{v}" for k, v in sorted(dropped_counts.items()))
+        notes_out.append(f"已自动过滤无害 MIDI 复位控制消息（{summary}）")
+    if converted_121:
+        notes_out.append(f"已将曲中 {converted_121} 条 CC121 转换为踏板释放 CC64=0")
+    return notes_out
+
+
 def _prepare_inputs(req: dict[str, Any], root: Path) -> tuple[Path, dict[str, Any]]:
     """Build timeline.json and demands.json directly inside <output_dir>/inputs without touching upstream/."""
     pianist = root / "upstream" / "pianist"
@@ -69,12 +107,22 @@ def _prepare_inputs(req: dict[str, Any], root: Path) -> tuple[Path, dict[str, An
             hand_map.update({f"{track}:{c}": hand for c in chs})
 
     timeline = load_midi(midi_copy, hand_map)
+    sanitize_notes = _sanitize_unsupported_ccs(timeline)
+    for note_msg in sanitize_notes:
+        print(f"[midi-sanitize] {note_msg}", flush=True)
     inferred = infer_pedal(timeline)
     demands = build_hold_demands(timeline)
+    if int(demands.get("resolved_notes", 0)) <= 0:
+        unsup = demands.get("unsupported_controls", [])
+        raise ValueError(
+            f"MIDI 解析后有效音符为 0（原始音符 {demands.get('input_notes', 0)}，"
+            f"不支持的控制器：{unsup[:5]}）。请检查 MIDI 音轨或控制器事件。"
+        )
     (out_inputs / "timeline.json").write_text(json.dumps(timeline, default=str), encoding="utf-8")
     (out_inputs / "demands.json").write_text(json.dumps(demands, default=str), encoding="utf-8")
     info = {
         "notes": len(timeline["notes"]),
+        "resolved_notes": int(demands.get("resolved_notes", 0)),
         "duration": round(float(timeline["duration"]), 2),
         "inferred_pedal": bool(inferred),
     }
