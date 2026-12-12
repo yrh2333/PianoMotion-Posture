@@ -1,0 +1,48 @@
+{
+  "api_version": 2,
+  "default_algorithm": "corridor-v3",
+  "default_scene": "default",
+  "default_soundfont": "fazioli",
+  "blender_exe": "blender",
+  "blender_user_resources": "",
+  "solver_python": "python",
+  "algorithms": [
+    {
+      "id": "corridor-v3",
+      "name": "高维可行管道算法（实体SDF·削峰分流提速版）",
+      "status": "ready",
+      "adapter": "engines/adapters/corridor_v3.py",
+      "description": "GPU 1 cm 实体躯干SDF内切椭球库 + 踏板臀部弧线 + 物理先验负荷均衡 + 保平台削峰预判平滑（自动分流跳过上游冗余肘部/重瞄阶段）。"
+    },
+    {
+      "id": "upstream-v2",
+      "name": "原作者第 2 代基线（document97/midi-to-PianoMotion fp32-numba）",
+      "status": "ready",
+      "adapter": "engines/adapters/upstream_v2.py",
+      "description": "完整保留上游第 2 代原版管线：两轮指法规划、躯干防穿模、移臀、单肩、贴腿与头眼微扫视，便于同曲对比。"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "default",
+      "name": "自定义 MMD 角色 · 钢琴场景（D4对齐 X=0）",
+      "blend": "assets/scene/scene.blend",
+      "calibration": "assets/calibration/hand_calibration.json",
+      "rig": "cache/rig_v2.json",
+      "envelopes": "cache/pad_rom_envelopes_v2.json",
+      "character_scale": 1.05,
+      "hand_scale": 1.12,
+      "bench_legs": "bench_leg,bench_leg.001,bench_leg.002,bench_leg.003"
+    }
+  ],
+  "soundfonts": [
+    {
+      "id": "fazioli",
+      "name": "Fazioli F308 (FluidSynth SF2)",
+      "description": "默认开源免费 FluidSynth + Fazioli F308 SF2 音源（可用 PIANOMOTION_FLUIDSYNTH / PIANOMOTION_SOUNDFONT 覆盖）。",
+      "engine": "fluidsynth",
+      "fluidsynth": "upstream/tools/fluidsynth/bin/fluidsynth.exe",
+      "file": "upstream/tools/fazioli/Dore Mark's Fazioli F308-v2.6.sf2"
+    }
+  ]
+}

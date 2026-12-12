@@ -1,2 +1,9 @@
-numpy>=1.26,<3
-scipy>=1.12,<2
+# Core solver dependencies (required)
+numpy>=1.26
+scipy>=1.11
+mido>=1.3
+numba>=0.60
+
+# Optional GPU acceleration for offline 1 cm boundary atlas (falls back to CPU if absent)
+# Install matching CUDA wheel from https://pytorch.org/get-started/locally/
+# torch>=2.4

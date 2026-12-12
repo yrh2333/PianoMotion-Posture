@@ -1,0 +1,738 @@
+{
+  "_comment": "Standard MMD skeleton hand calibration template (schema: all-digit-calibration). Copy to assets/calibration/hand_calibration.json and replace placeholder vertex indices (contact_patch, terminal_vertices, affected_vertices, index_surface_vertices) and neutral wrist coordinates with values measured on your own Blender character mesh.",
+  "hands": {
+    "L": {
+      "neutral_wrist": [
+        -0.1,
+        -0.12,
+        0.7705
+      ],
+      "neutral_palm_quaternion": [
+        -0.057,
+        -0.0017,
+        0.9984,
+        -0.0063
+      ],
+      "neutral_palm_forward": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "fingers": {
+        "1": {
+          "hand": "L",
+          "bone_names": [
+            "左親指０",
+            "左親指１",
+            "左親指２"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": -1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -24,
+              24
+            ],
+            "mcp_delta": [
+              0,
+              45
+            ],
+            "ip_delta": [
+              0,
+              24
+            ]
+          }
+        },
+        "2": {
+          "hand": "L",
+          "bone_names": [
+            "左人指１",
+            "左人指２",
+            "左人指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": 1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        },
+        "3": {
+          "hand": "L",
+          "bone_names": [
+            "左中指１",
+            "左中指２",
+            "左中指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": 1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        },
+        "4": {
+          "hand": "L",
+          "bone_names": [
+            "左薬指１",
+            "左薬指２",
+            "左薬指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": 1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        },
+        "5": {
+          "hand": "L",
+          "bone_names": [
+            "左小指１",
+            "左小指２",
+            "左小指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": 1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        }
+      }
+    },
+    "R": {
+      "neutral_wrist": [
+        0.1,
+        -0.12,
+        0.7705
+      ],
+      "neutral_palm_quaternion": [
+        0.9984,
+        -0.0063,
+        -0.057,
+        -0.0017
+      ],
+      "neutral_palm_forward": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "fingers": {
+        "1": {
+          "hand": "R",
+          "bone_names": [
+            "右親指０",
+            "右親指１",
+            "右親指２"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": 1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -24,
+              24
+            ],
+            "mcp_delta": [
+              0,
+              45
+            ],
+            "ip_delta": [
+              0,
+              24
+            ]
+          }
+        },
+        "2": {
+          "hand": "R",
+          "bone_names": [
+            "右人指１",
+            "右人指２",
+            "右人指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": -1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        },
+        "3": {
+          "hand": "R",
+          "bone_names": [
+            "右中指１",
+            "右中指２",
+            "右中指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": -1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        },
+        "4": {
+          "hand": "R",
+          "bone_names": [
+            "右薬指１",
+            "右薬指２",
+            "右薬指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": -1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        },
+        "5": {
+          "hand": "R",
+          "bone_names": [
+            "右小指１",
+            "右小指２",
+            "右小指３"
+          ],
+          "neutral_root_quaternion": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "sign": -1,
+          "base_child_euler": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "contact_patch": [
+            0,
+            1,
+            2
+          ],
+          "terminal_vertices": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "affected_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "index_surface_vertices": [
+            10,
+            11,
+            12
+          ],
+          "working_bounds_degrees": {
+            "swing_lateral": [
+              -12,
+              12
+            ],
+            "swing_lift": [
+              -20,
+              30
+            ],
+            "mcp_delta": [
+              0,
+              60
+            ],
+            "ip_delta": [
+              0,
+              35
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ergonomics": {
+    "torso_assistance": true,
+    "footrest": {
+      "bounds_xy": [
+        -0.16000000495708186,
+        -0.14931637406349182,
+        0.15999999504291815,
+        0.2106836259365082
+      ],
+      "floor_z": 0.0,
+      "top_z": 0.09
+    }
+  }
+}
